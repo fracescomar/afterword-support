@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Afterword — Supporto / Support</title>
+<meta name="description" content="Assistenza e domande frequenti di Afterword, il diario di lettura per iPhone. Support and FAQ for Afterword.">
+<meta name="theme-color" content="#F7F4EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16183C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#252968;
+    --paper:#F7F4EC;
+    --ink-70:rgba(37,41,104,.72);
+    --ink-45:rgba(37,41,104,.46);
+    --rule:rgba(37,41,104,.16);
+    --rule-soft:rgba(37,41,104,.09);
+    --accent:#B0552E;
+    --card:rgba(255,255,255,.55);
+    --shadow:24px 28px 60px -32px rgba(37,41,104,.42);
+    --display:"Fraunces",Georgia,serif;
+    --body:"Newsreader",Georgia,serif;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ink:#EFEBE0;
+      --paper:#16183C;
+      --ink-70:rgba(239,235,224,.74);
+      --ink-45:rgba(239,235,224,.48);
+      --rule:rgba(239,235,224,.18);
+      --rule-soft:rgba(239,235,224,.10);
+      --accent:#E29367;
+      --card:rgba(255,255,255,.045);
+      --shadow:24px 28px 70px -34px rgba(0,0,0,.7);
+    }
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    font-size:19px;
+    line-height:1.66;
+    font-optical-sizing:auto;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  /* grana di carta */
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:2;
+    opacity:.5;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.28'/%3E%3C/svg%3E");
+  }
+  @media (prefers-color-scheme:dark){ body::before{mix-blend-mode:screen;opacity:.22} }
+  /* alone caldo in alto */
+  body::after{
+    content:"";position:fixed;top:-40vh;left:50%;transform:translateX(-50%);
+    width:120vw;height:80vh;pointer-events:none;z-index:0;
+    background:radial-gradient(ellipse at center,rgba(176,85,46,.13),transparent 62%);
+  }
+
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 26px 96px}
+  a{color:inherit}
+
+  /* ── intestazione ───────────────────────────── */
+  header{padding:76px 0 0;text-align:center}
+  .mark{
+    width:106px;height:106px;border-radius:26px;display:block;margin:0 auto 26px;
+    box-shadow:var(--shadow);
+  }
+  .wordmark{
+    font-family:var(--display);
+    font-weight:400;
+    font-size:clamp(3.1rem,11vw,4.6rem);
+    line-height:.95;
+    letter-spacing:-.035em;
+    margin:0;
+    font-variation-settings:"SOFT" 40,"WONK" 1;
+  }
+  .kicker{
+    font-family:var(--display);
+    font-size:.74rem;font-weight:600;text-transform:uppercase;letter-spacing:.26em;
+    color:var(--ink-45);margin:20px 0 0;
+  }
+  .tagline{
+    font-family:var(--body);font-style:italic;font-size:1.16rem;
+    color:var(--ink-70);margin:14px auto 0;max-width:30ch;text-wrap:balance;
+  }
+
+  /* filetto ornamentale */
+  .rule-orn{display:flex;align-items:center;gap:14px;margin:44px 0 0;color:var(--rule)}
+  .rule-orn::before,.rule-orn::after{content:"";flex:1;height:1px;background:currentColor}
+  .rule-orn span{width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.75}
+
+  /* ── selettore lingua ───────────────────────── */
+  .langbar{display:flex;justify-content:center;margin:34px 0 0}
+  .langbar .track{
+    display:inline-flex;gap:2px;padding:4px;border:1px solid var(--rule);border-radius:999px;
+    background:var(--card);backdrop-filter:blur(6px);
+  }
+  .langbar button{
+    font-family:var(--display);font-size:.72rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.16em;
+    padding:9px 20px;border:0;border-radius:999px;background:transparent;color:var(--ink-45);
+    cursor:pointer;transition:color .35s ease,background .35s ease;
+  }
+  .langbar button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+  .langbar button:hover:not([aria-selected="true"]){color:var(--ink)}
+
+  /* ── contatto ───────────────────────────────── */
+  .contact{
+    margin:52px 0 0;padding:38px 34px;border-radius:22px;text-align:center;
+    background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);
+    backdrop-filter:blur(8px);
+  }
+  .contact .eyebrow{
+    font-family:var(--display);font-size:.68rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.24em;color:var(--ink-45);margin:0 0 14px;
+  }
+  .mailto{
+    display:inline-block;font-family:var(--display);font-weight:500;
+    font-size:clamp(.95rem,3.95vw,1.5rem);letter-spacing:-.02em;
+    text-decoration:none;padding-bottom:5px;position:relative;
+    white-space:nowrap;max-width:100%;
+  }
+  .mailto::after{
+    content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;
+    background:var(--accent);transform-origin:right;transform:scaleX(1);
+    transition:transform .5s cubic-bezier(.7,0,.2,1);
+  }
+  .mailto:hover::after{transform:scaleX(0);transform-origin:left}
+  .contact .small{font-size:.94rem;color:var(--ink-45);margin:16px 0 0;font-style:italic}
+
+  /* ── sezioni ────────────────────────────────── */
+  section{margin:74px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin:0 0 8px}
+  .sec-num{
+    font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.2em;
+    color:var(--accent);flex:none;padding-top:4px;
+  }
+  h2{
+    font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,5.6vw,2.3rem);
+    letter-spacing:-.03em;line-height:1.12;margin:0;
+    font-variation-settings:"SOFT" 30,"WONK" 1;
+  }
+  .lede{color:var(--ink-70);margin:14px 0 0;max-width:62ch}
+  p{margin:0 0 14px}
+  p:last-child{margin-bottom:0}
+  ul{margin:0 0 14px;padding-left:1.1em}
+  li{margin-bottom:7px}
+  li::marker{color:var(--accent)}
+  strong{font-weight:600}
+  em{font-style:italic;color:var(--ink-70)}
+
+  /* ── indice FAQ (fisarmonica) ───────────────── */
+  .faq{margin:34px 0 0;border-top:1px solid var(--rule)}
+  details{border-bottom:1px solid var(--rule-soft);}
+  summary{
+    display:flex;align-items:flex-start;gap:16px;
+    list-style:none;cursor:pointer;padding:22px 34px 22px 0;position:relative;
+    font-family:var(--display);font-weight:500;font-size:1.09rem;letter-spacing:-.015em;
+    line-height:1.4;transition:color .3s ease;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary:hover{color:var(--accent)}
+  .q-num{
+    font-size:.7rem;font-weight:600;letter-spacing:.14em;color:var(--ink-45);
+    flex:none;padding-top:.42em;font-variant-numeric:tabular-nums;transition:color .3s ease;
+  }
+  details[open] .q-num{color:var(--accent)}
+  summary::after{
+    content:"";position:absolute;right:6px;top:2.06em;
+    width:13px;height:1.5px;background:currentColor;transition:transform .4s cubic-bezier(.7,0,.2,1);
+  }
+  summary::before{
+    content:"";position:absolute;right:6px;top:2.06em;
+    width:13px;height:1.5px;background:currentColor;
+    transition:transform .4s cubic-bezier(.7,0,.2,1);transform:rotate(90deg);
+  }
+  details[open] summary::before{transform:rotate(0deg)}
+  .answer{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s cubic-bezier(.7,0,.2,1)}
+  details[open] .answer{grid-template-rows:1fr}
+  .answer > div{overflow:hidden}
+  .answer .inner{padding:0 40px 26px 40px;color:var(--ink-70);font-size:1.02rem}
+  .warn{
+    border-left:2px solid var(--accent);padding-left:15px;
+    font-style:italic;color:var(--ink-70);
+  }
+
+  /* ── piè di pagina ──────────────────────────── */
+  footer{margin:82px 0 0;padding-top:30px;border-top:1px solid var(--rule);text-align:center}
+  .flinks{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:center;margin:0 0 26px;padding:0;list-style:none}
+  .flinks a{
+    font-family:var(--display);font-size:.78rem;font-weight:600;
+    text-transform:uppercase;letter-spacing:.15em;text-decoration:none;color:var(--ink-45);
+    transition:color .3s ease;
+  }
+  .flinks a:hover{color:var(--accent)}
+  .colophon{font-size:.86rem;color:var(--ink-45);margin:0;font-style:italic}
+
+  /* ── entrata in scena ───────────────────────── */
+  @media (prefers-reduced-motion:no-preference){
+    .rise{opacity:0;transform:translateY(16px);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards}
+    @keyframes rise{to{opacity:1;transform:none}}
+    .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.27s}
+    .d4{animation-delay:.38s}.d5{animation-delay:.49s}
+  }
+
+  [hidden]{display:none !important}
+  ::selection{background:var(--accent);color:var(--paper)}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+  @media (max-width:560px){
+    body{font-size:18px}
+    header{padding-top:54px}
+    .contact{padding:32px 22px}
+    .answer .inner{padding:0 0 24px 34px}
+    summary{padding-right:30px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img class="mark rise d1" src="icon-512.png" width="106" height="106"
+         alt="Afterword" fetchpriority="high">
+    <h1 class="wordmark rise d2">Afterword</h1>
+    <p class="kicker rise d3" data-it="Assistenza" data-en="Support">Assistenza</p>
+    <p class="tagline rise d3"
+       data-it="Il diario di lettura che tiene ciò che i libri ti lasciano."
+       data-en="The reading journal that keeps what books leave you.">
+       Il diario di lettura che tiene ciò che i libri ti lasciano.</p>
+    <div class="rule-orn rise d4"><span></span></div>
+  </header>
+
+  <div class="langbar rise d4">
+    <div class="track" role="tablist" aria-label="Lingua / Language">
+      <button type="button" role="tab" data-lang="it" aria-selected="true">Italiano</button>
+      <button type="button" role="tab" data-lang="en" aria-selected="false">English</button>
+    </div>
+  </div>
+
+  <div class="contact rise d5">
+    <p class="eyebrow" data-it="Scrivimi" data-en="Write to me">Scrivimi</p>
+    <a class="mailto" href="mailto:francescomarmiroli0@gmail.com">francescomarmiroli0@gmail.com</a>
+    <p class="small"
+       data-it="Rispondo personalmente, entro 2–3 giorni lavorativi."
+       data-en="I reply personally, within 2–3 business days.">
+       Rispondo personalmente, entro 2–3 giorni lavorativi.</p>
+  </div>
+
+  <!-- ══════════ ITALIANO ══════════ -->
+  <div lang="it" data-pane="it">
+
+    <section>
+      <div class="sec-head"><span class="sec-num">I</span><h2>Come ricevere aiuto</h2></div>
+      <p class="lede">Afterword è un'app per iPhone che tiene traccia dei libri che leggi e conserva
+      ciò che ti hanno lasciato: note, citazioni, riflessioni e voti. Funziona interamente sul tuo
+      dispositivo, senza account e senza connessione.</p>
+      <p class="lede">Per segnalare un problema, chiedere una funzione o fare qualsiasi domanda,
+      scrivi all'indirizzo qui sopra. Se segnali un malfunzionamento, indica se puoi il modello di
+      iPhone, la versione di iOS e la versione dell'app: la trovi in <em>Impostazioni → Info →
+      Versione</em>.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">II</span><h2>Domande frequenti</h2></div>
+      <div class="faq">
+
+        <details>
+          <summary><span class="q-num">01</span><span>Cosa include la versione gratuita?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Puoi aggiungere fino a <strong>5 libri</strong> e usare note, voti, citazioni, tag,
+            statistiche, calendario di lettura, promemoria e widget: nessuna di queste funzioni è a pagamento.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">02</span><span>Cosa sblocca Premium?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <ul>
+              <li>Libri <strong>illimitati</strong> nella raccolta</li>
+              <li>Le <strong>5 domande potenti</strong> per ogni libro</li>
+              <li>Il <strong>colore personalizzato</strong> della serie di lettura</li>
+              <li>L'<strong>export del diario in PDF</strong> impaginato</li>
+              <li>Il sostegno allo sviluppo dell'app</li>
+            </ul>
+            <p>Premium è disponibile come abbonamento mensile, abbonamento annuale oppure acquisto
+            una tantum (lifetime). I prezzi aggiornati sono nell'app: apri <em>Impostazioni</em> e
+            tocca il banner <strong>Afterword Premium</strong> in cima.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">03</span><span>Ho cambiato iPhone o reinstallato l'app: come recupero l'acquisto?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Apri <em>Impostazioni</em>, tocca il banner <strong>Afterword Premium</strong> in cima
+            e poi <strong>Ripristina acquisti</strong>. Assicurati di essere connesso con lo stesso
+            ID Apple usato per l'acquisto.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">04</span><span>Come gestisco o annullo l'abbonamento?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Gli abbonamenti sono gestiti da Apple, non dall'app. Sul tuo iPhone apri
+            <em>Impostazioni di iOS → il tuo nome → Abbonamenti</em> e seleziona Afterword: da lì
+            puoi cambiare piano o disattivare il rinnovo automatico. L'annullamento ha effetto alla
+            fine del periodo già pagato.</p>
+            <p>L'acquisto lifetime è una tantum: non si rinnova e non va annullato.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">05</span><span>Dove sono salvati i miei dati?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Tutto ciò che inserisci resta <strong>solo sul tuo iPhone</strong>. Non c'è alcun
+            account, alcun server e nessuna raccolta di dati. I tuoi contenuti possono rientrare nel
+            backup automatico dell'iPhone (iCloud Backup o backup su computer), se lo hai attivato.</p>
+            <p class="warn">Di conseguenza, se elimini l'app senza avere un backup, i dati vengono
+            persi. Conviene fare ogni tanto un export.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">06</span><span>Posso esportare la mia raccolta?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Sì. In <em>Impostazioni → Dati</em> ci sono due opzioni:
+            <strong>Esporta come testo</strong>, gratuita, un backup semplice e leggibile; e
+            <strong>Esporta il diario in PDF</strong>, Premium, un diario impaginato con copertine,
+            note e citazioni, fatto per essere stampato.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">07</span><span>Come funzionano la costanza e la serie di lettura?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Nella scheda Statistiche c'è la griglia <strong>Costanza di lettura</strong>: ogni
+            quadratino è un giorno. Tocca un giorno per segnarlo, o togliere il segno, come giorno
+            in cui hai letto.</p>
+            <p>I libri che finisci compaiono invece nel calendario in base alla loro
+            <strong>data di fine lettura</strong>, che imposti nella scheda del libro.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">08</span><span>Come aggiungo il widget alla schermata Home?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Tieni premuto su un punto vuoto della schermata Home, tocca <strong>+</strong> in
+            alto, cerca <strong>Afterword</strong> e scegli la dimensione. Il widget mostra la tua
+            costanza di lettura ed è gratuito per tutti.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">09</span><span>Ho riletto un libro: come lo registro?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Apri il libro e tocca <strong>Leggilo di nuovo</strong> nella sezione dello stato. La
+            lettura precedente viene archiviata sotto “Letture precedenti” e il libro riparte come
+            “In lettura”. Le riletture contano nell'obiettivo annuale e nelle statistiche.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">10</span><span>Posso aggiungere i libri cercandoli online?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Non ancora: i libri si aggiungono a mano, con titolo, autore, anno e genere. È una
+            conseguenza del fatto che l'app non si collega ad alcun servizio esterno. Se ti
+            interessa la ricerca automatica scrivimi: le richieste di chi usa l'app guidano gli
+            aggiornamenti.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">11</span><span>L'app è disponibile su Android o iPad?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Al momento Afterword è un'app per iPhone. Non esiste una versione Android.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">12</span><span>Voglio proporre una funzione o segnalare un errore</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Scrivimi pure: leggo tutti i messaggi, e molte funzioni dell'app sono nate dai
+            suggerimenti di chi la usa.</p>
+          </div></div></div>
+        </details>
+
+      </div>
+    </section>
+  </div>
+
+  <!-- ══════════ ENGLISH ══════════ -->
+  <div lang="en" data-pane="en">
+
+    <section>
+      <div class="sec-head"><span class="sec-num">I</span><h2>How to get help</h2></div>
+      <p class="lede">Afterword is an iPhone app that keeps track of the books you read and holds on
+      to what they left you: notes, quotes, reflections and ratings. It runs entirely on your
+      device, with no account and no connection.</p>
+      <p class="lede">To report a problem, request a feature or ask anything, write to the address
+      above. If you are reporting a bug, please include your iPhone model, your iOS version and the
+      app version — you'll find it under <em>Settings → About → Version</em>.</p>
+    </section>
+
+    <section>
+      <div class="sec-head"><span class="sec-num">II</span><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+
+        <details>
+          <summary><span class="q-num">01</span><span>What does the free version include?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>You can add up to <strong>5 books</strong> and use notes, ratings, quotes, tags,
+            statistics, the reading calendar, reminders and the widget — none of these are paid features.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">02</span><span>What does Premium unlock?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <ul>
+              <li><strong>Unlimited</strong> books in your collection</li>
+              <li>The <strong>5 powerful questions</strong> for every book</li>
+              <li>A <strong>custom colour</strong> for your reading streak</li>
+              <li><strong>PDF export</strong> of your reading journal</li>
+              <li>Support for the app's development</li>
+            </ul>
+            <p>Premium is available as a monthly subscription, a yearly subscription or a one-time
+            (lifetime) purchase. Current prices are shown in the app: open <em>Settings</em> and tap
+            the <strong>Afterword Premium</strong> banner at the top.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">03</span><span>I changed iPhone or reinstalled the app: how do I get my purchase back?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Open <em>Settings</em>, tap the <strong>Afterword Premium</strong> banner at the top,
+            then tap <strong>Restore purchases</strong>. Make sure you are signed in with the same
+            Apple ID you used for the purchase.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">04</span><span>How do I manage or cancel my subscription?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Subscriptions are managed by Apple, not by the app. On your iPhone open
+            <em>iOS Settings → your name → Subscriptions</em> and select Afterword: from there you
+            can change plan or turn off auto-renewal. Cancelling takes effect at the end of the
+            period you have already paid for.</p>
+            <p>The lifetime purchase is one-time: it does not renew and does not need cancelling.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">05</span><span>Where is my data stored?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Everything you enter stays <strong>on your iPhone only</strong>. There is no account,
+            no server and no data collection. Your content may be included in your iPhone's
+            automatic backup (iCloud Backup or computer backup), if you have that enabled.</p>
+            <p class="warn">This means that if you delete the app without a backup, your data is
+            lost. It's worth exporting from time to time.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">06</span><span>Can I export my collection?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Yes. Under <em>Settings → Data</em> there are two options:
+            <strong>Export as text</strong>, free, a simple readable backup; and
+            <strong>Export journal as PDF</strong>, Premium, a laid-out journal with covers, notes
+            and quotes, made to be printed.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">07</span><span>How do the reading streak and consistency grid work?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>In the Statistics tab you'll find the <strong>reading consistency</strong> grid: each
+            square is a day. Tap a day to mark it, or unmark it, as a day you read.</p>
+            <p>Books you finish appear in the calendar based on their <strong>finish date</strong>,
+            which you set on the book's page.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">08</span><span>How do I add the Home Screen widget?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Touch and hold an empty area of your Home Screen, tap <strong>+</strong> at the top,
+            search for <strong>Afterword</strong> and pick a size. The widget shows your reading
+            consistency and is free for everyone.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">09</span><span>I reread a book: how do I log it?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Open the book and tap <strong>Read it again</strong> in the status section. The
+            previous reading is archived under “Past readings” and the book starts again as
+            “Reading”. Rereads count towards your annual goal and your statistics.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">10</span><span>Can I add books by searching online?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Not yet: books are added by hand, with title, author, year and genre. That follows
+            from the app not connecting to any external service. If automatic search matters to you,
+            write to me — requests from the people using the app drive what gets built next.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">11</span><span>Is the app available on Android or iPad?</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Afterword is currently an iPhone app. There is no Android version.</p>
+          </div></div></div>
+        </details>
+
+        <details>
+          <summary><span class="q-num">12</span><span>I want to suggest a feature or report a mistake</span></summary>
+          <div class="answer"><div><div class="inner">
+            <p>Please write to me: I read every message, and many of the app's features came from
+            suggestions by the people using it.</p>
+          </div></div></div>
+        </details>
+
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <ul class="flinks">
+      <li><a href="https://fracescomar.github.io/afterword-privacy/">Privacy Policy</a></li>
+      <li><a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener">
+        <span data-it="Termini di servizio" data-en="Terms of Service">Termini di servizio</span></a></li>
+      <li><a href="mailto:francescomarmiroli0@gmail.com">Email</a></li>
+    </ul>
+    <p class="colophon">© 2026 Francesco Marmiroli · Afterword</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var panes = { it: document.querySelector('[data-pane="it"]'),
+                en: document.querySelector('[data-pane="en"]') };
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.langbar button'));
+
+  function apply(lang){
+    panes.it.hidden = (lang !== 'it');
+    panes.en.hidden = (lang !== 'en');
+    document.documentElement.lang = lang;
+    buttons.forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.lang === lang)); });
+    // testi comuni (intestazione, piè di pagina)
+    document.querySelectorAll('[data-it][data-en]').forEach(function(el){
+      el.textContent = el.dataset[lang];
+    });
+    try { localStorage.setItem('afterword-lang', lang); } catch(e){}
+  }
+
+  buttons.forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.dataset.lang); });
+  });
+
+  // lingua iniziale: ?lang= → scelta salvata → lingua del browser → italiano
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null;
+  try { saved = localStorage.getItem('afterword-lang'); } catch(e){}
+  var nav = (navigator.language || 'it').slice(0,2).toLowerCase();
+  apply((q === 'it' || q === 'en') ? q : (saved || (nav === 'it' ? 'it' : 'en')));
+
+  // una sola risposta aperta per volta
+  document.querySelectorAll('.faq').forEach(function(faq){
+    var items = Array.prototype.slice.call(faq.querySelectorAll('details'));
+    items.forEach(function(d){
+      d.addEventListener('toggle', function(){
+        if (d.open) items.forEach(function(o){ if (o !== d) o.open = false; });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
